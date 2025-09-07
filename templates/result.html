@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Result</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Weather in {{ city }} {{ weather_icon }}</h2>
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% else %}
+            <p>Temperature: {{ temp }} °C</p>
+            <p>Wind Speed: {{ wind }} km/h</p>
+        {% endif %}
+        <br>
+        <a href="/">🔙 Back</a>
+    </div>
+</body>
+</html>
